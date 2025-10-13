@@ -7,7 +7,6 @@ import "swiper/css/navigation";
 import { Navigation } from "swiper/modules";
 import combo1 from "@/public/comm.png";
 export default function ComboOffer() {
-  const [swiperSlides, setSwiperSlides] = React.useState(2);
   return (
     <>
       <div className="combo__container">

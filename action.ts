@@ -2,7 +2,6 @@
 
 import prisma from "@/lib/prisma";
 import { cookies } from "next/headers";
-import bcryptjs from "bcryptjs";
 import { redirect } from "next/navigation";
 import { jwtDecode } from "jwt-decode";
 
@@ -187,13 +186,13 @@ export async function register(
     };
   }
 
-  const hashedPassword = await bcryptjs.hash(password, 10);
+  // const hashedPassword = await bcryptjs.hash(password, 10);
 
   await prisma.user.create({
     data: {
       name,
       email,
-      password: hashedPassword,
+      password,
     },
   });
 
@@ -226,16 +225,16 @@ export async function signIn(
   if (!user) {
     return { ...prevState, emailError: "User not found", status: "error" };
   }
-  const password = formData.get("password") as string;
+  // const password = formData.get("password") as string;
 
-  const isPasswordValid = await bcryptjs.compare(password, user.password);
-  if (!isPasswordValid) {
-    return {
-      ...prevState,
-      passwordError: "Password is incorrect",
-      status: "error",
-    };
-  }
+  // const isPasswordValid = await bcryptjs.compare(password, user.password);
+  // if (!isPasswordValid) {
+  //   return {
+  //     ...prevState,
+  //     passwordError: "Password is incorrect",
+  //     status: "error",
+  //   };
+  // }
 
   (await cookies()).set("token", user.id, { path: "/" });
   return {

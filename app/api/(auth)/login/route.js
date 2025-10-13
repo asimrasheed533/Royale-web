@@ -1,4 +1,3 @@
-import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { cookies } from "next/headers";
@@ -21,13 +20,13 @@ export async function POST(req) {
       return NextResponse.json({ message: "User not found" }, { status: 400 });
     }
 
-    const isPasswordCorrect = await bcrypt.compare(password, exist.password);
-    if (!isPasswordCorrect) {
-      return NextResponse.json(
-        { message: "Incorrect password" },
-        { status: 400 }
-      );
-    }
+    // const isPasswordCorrect = await bcrypt.compare(password, exist.password);
+    // if (!isPasswordCorrect) {
+    //   return NextResponse.json(
+    //     { message: "Incorrect password" },
+    //     { status: 400 }
+    //   );
+    // }
 
     cookies().set("token", exist.id, {
       maxAge: 60 * 60 * 24 * 365,
