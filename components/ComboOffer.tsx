@@ -5,24 +5,9 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import { Navigation } from "swiper/modules";
+import combo1 from "@/public/comm.png";
 export default function ComboOffer() {
   const [swiperSlides, setSwiperSlides] = React.useState(2);
-  const checkWidth = () => {
-    if (window.innerWidth > 1366) {
-      setSwiperSlides(2);
-    } else if (window.innerWidth > 1200) {
-      setSwiperSlides(1.8);
-    } else if (window.innerWidth > 900) {
-      setSwiperSlides(1.5);
-    } else {
-      setSwiperSlides(1);
-    }
-  };
-  useEffect(() => {
-    checkWidth();
-    window.addEventListener("resize", checkWidth);
-    return () => window.removeEventListener("resize", checkWidth);
-  }, [swiperSlides]);
   return (
     <>
       <div className="combo__container">
@@ -107,7 +92,24 @@ export default function ComboOffer() {
             prevEl: ".combo__arrow__col__pre",
             nextEl: ".combo__arrow__col__next",
           }}
-          slidesPerView={swiperSlides}
+          breakpoints={{
+            320: {
+              slidesPerView: 1,
+              spaceBetween: 20,
+            },
+            900: {
+              slidesPerView: 1.5,
+              spaceBetween: 30,
+            },
+            1200: {
+              slidesPerView: 1.8,
+              spaceBetween: 40,
+            },
+            1366: {
+              slidesPerView: 2,
+              spaceBetween: 40,
+            },
+          }}
           spaceBetween={20}
           className="combo__container__slider"
         >
@@ -175,7 +177,7 @@ function ComboSwiperCard({}) {
         <div className="combo__container__slider__card__img">
           <Image
             className="combo__container__slider__card__img__image"
-            src="https://res.cloudinary.com/dsxbqyjwo/image/upload/v1734593922/image_2118_b1phig.png"
+            src={combo1}
             alt="food"
             width={200}
             height={200}
