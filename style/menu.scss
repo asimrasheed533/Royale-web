@@ -28,7 +28,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  font-size: 3rem;
+  font-size: 2rem;
   font-weight: 700;
   //   background: #00000073;
   border-radius: 50px;
@@ -56,10 +56,9 @@
   gap: 2em;
 }
 .deal__card {
-  width: 100%;
-  max-width: 620px;
+  flex: 0 1 600px;
   border: 1px solid rgba(0, 0, 0, 0.1);
-  padding: 1.5em;
+  padding: 1em;
   border-radius: 20px;
   display: flex;
   align-items: flex-start;
@@ -86,13 +85,13 @@
 }
 
 .deal__card__text__name {
-  font-size: 1.4rem;
+  font-size: 1.1rem;
   font-weight: 700;
   position: relative;
 }
 .deal__card__text__price {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--golden);
 }
 .deal__card__text__name::after {
@@ -103,7 +102,7 @@
   letter-spacing: 2px;
 }
 .deal__card__des {
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 400;
   width: 100%;
   max-width: 400px;
@@ -116,12 +115,11 @@
 }
 .deal__card__button__btn {
   background-color: var(--golden);
-  padding: 1.2em 2em;
+  padding: 1em 2em;
   border-radius: 30px;
   color: #ffffff;
   font-weight: 600;
   border: none;
-  margin-top: 1em;
   cursor: pointer;
   font-size: 0.9rem;
   transition: 300ms ease-in-out;
@@ -130,7 +128,21 @@
   background-color: #000000;
   transition: 300ms ease-in-out;
 }
+@media (max-width: 1350px) {
+  .deal__card__text__name {
+    font-size: 1rem;
+  }
+  .deal__card__text__row {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+}
 @media (max-width: 700px) {
+  .deal__card__button__btn {
+    font-size: 0.9rem;
+    padding: 1em 2em;
+  }
   .banner__page__container__text {
     font-size: 1.5rem;
   }
