@@ -1,6 +1,6 @@
 "use client";
 import "@/style/order.scss";
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import ScrollSpy from "react-ui-scrollspy";
 import burger from "@/public/burger.webp";

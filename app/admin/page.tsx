@@ -1,6 +1,5 @@
 "use client";
 
-import "@/style/dashboard.scss";
 import {
   XAxis,
   YAxis,

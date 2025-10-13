@@ -7,12 +7,10 @@ export async function POST(req) {
     const body = await req.json();
     const { email, name, password } = body;
 
-    // Check for missing fields
     if (!email || !name || !password) {
       return NextResponse.json({ message: "Missing fields" }, { status: 400 });
     }
 
-    // Check if user already exists
     const exist = await prisma.user.findUnique({
       where: {
         email,
@@ -26,10 +24,8 @@ export async function POST(req) {
       );
     }
 
-    // Hash the password
     const hashedPassword = await bcrypt.hash(password, 12);
 
-    // Create a new user
     const user = await prisma.user.create({
       data: {
         email,
@@ -38,7 +34,6 @@ export async function POST(req) {
       },
     });
 
-    // Return the created user, excluding the password
     return NextResponse.json(
       {
         message: "User created successfully",

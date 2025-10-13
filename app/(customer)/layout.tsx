@@ -11,5 +11,5 @@ export default async function layout({
   const cookieStore = cookies();
   const token = (await cookieStore).get("token")?.value || null;
 
-  return <LayoutWrapper token={token}>{children}</LayoutWrapper>;
+  return <LayoutWrapper>{children}</LayoutWrapper>;
 }

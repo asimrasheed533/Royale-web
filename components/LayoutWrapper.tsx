@@ -9,10 +9,9 @@ const ROUTES_NO_HEADER_FOOTER: string[] = ["/signIn", "/signUp", "/dashboard"];
 
 interface LayoutProps {
   children: ReactNode;
-  token: string | null;
 }
 
-export default function LayoutWrapper({ children, token }: LayoutProps) {
+export default function LayoutWrapper({ children }: LayoutProps) {
   const pathname = usePathname() || "";
   const shouldShowHeaderFooter = !ROUTES_NO_HEADER_FOOTER.some((route) =>
     pathname.startsWith(route)
@@ -20,7 +19,7 @@ export default function LayoutWrapper({ children, token }: LayoutProps) {
 
   return (
     <div>
-      {shouldShowHeaderFooter && <Header token={token} />}
+      {shouldShowHeaderFooter && <Header />}
 
       {children}
       {shouldShowHeaderFooter && <Footer />}
